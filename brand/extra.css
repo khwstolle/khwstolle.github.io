@@ -1,0 +1,146 @@
+/* The paint of the KHWS design.
+ *
+ * The layout, controls, and component rules come from the Pontoon preset that
+ * DESIGN.md extends; Pontoon draws every color from the variables below and
+ * every typeface from the font variables of DESIGN.md. This file therefore
+ * sets values, in the one place Pontoon reads them, and adds rules only for
+ * the heading typeface and the bar above the header. Every color is a step of one steel blue (hue 250). */
+
+:root {
+  /* The canvas is a pale slate; navigation and content cards sit on it. */
+  --pt-canvas: light-dark(#ececee, #08080a);
+
+  /* One accent. --pt-accent fills (markers, primary button, focus ring);
+   * --ui-primary is the same blue at text contrast (links, labels) and
+   * --pt-accent-strong its hover step. */
+  --pt-accent: light-dark(#245b92, #6fa3e0);
+  --pt-accent-strong: light-dark(#12365c, #c8dcf5);
+  --pt-on-accent: light-dark(#ffffff, #08162a);
+
+  --pt-raise: 0 1px 0 light-dark(rgb(20 20 30 / 0.1), rgb(0 0 0 / 0.6));
+  --pt-card-shadow:
+    0 1px 2px light-dark(rgb(20 20 30 / 0.07), rgb(0 0 0 / 0.5)),
+    0 6px 16px -6px light-dark(rgb(20 20 30 / 0.12), transparent),
+    0 8px 20px -8px light-dark(transparent, rgb(0 0 0 / 0.6));
+
+  /* Callouts: a mark color (icon, outline), a ground, and a text color per
+   * type. Notes take the neutral text and surface variables; tips take shades
+   * of the blue; caution and critical keep amber and red for their meaning. */
+  --pt-tip: light-dark(#245b92, #8db7ea);
+  --pt-tip-bg: light-dark(#e8eef6, #141c27);
+  --pt-tip-fg: light-dark(#143a63, #c3d8f1);
+  --pt-caution: light-dark(#8a5a00, #e7b04a);
+  --pt-caution-bg: light-dark(#fbf1d9, #2a1f05);
+  --pt-caution-fg: light-dark(#5c3d00, #ecc37a);
+  --pt-critical: light-dark(#b3261e, #ff7b6e);
+  --pt-critical-bg: light-dark(#fde8e6, #340d0a);
+  --pt-critical-fg: light-dark(#84190f, #ff9f94);
+
+  /* Code is a dark slate card in both modes, in shades of the accent. */
+  --pt-code-card: light-dark(#1c1d22, #101114);
+  --pt-code-border: light-dark(#1c1d22, #26272d);
+  --pt-code-bar: light-dark(#141519, #0a0b0d);
+  --pt-code-bar-fg: #c3c5cc;
+  --pt-code-strong: #ffffff;
+  --pt-code-gutter: #767884;
+  --pt-code-hover: light-dark(#2a2b32, #1a1b20);
+  --shiki-foreground: #e6e8ee;
+  --shiki-token-comment: #787c88;
+  --shiki-token-constant: #79aef0;
+  --shiki-token-function: #dbe8f7;
+  --shiki-token-tag: #9ab8dc;
+  --shiki-token-keyword: #6fa8e8;
+  --shiki-token-string: #9cc4ee;
+  --shiki-token-string-expression: #9cc4ee;
+  --shiki-token-variable: #b8cde6;
+  --shiki-token-invalid: #ff9d94;
+  --shiki-token-link: #79aef0;
+  --shiki-token-punctuation: #cdd0d8;
+  --shiki-token-inserted: #7be0a0;
+  --shiki-token-deleted: #ff9d94;
+  --shiki-token-changed: #ffd479;
+
+  --pt-hero: linear-gradient(
+    135deg,
+    light-dark(#e6e8ec, #17181d) 0%,
+    light-dark(#eeeff2, #1a1c22) 55%,
+    light-dark(#f6f6f8, #1e2128) 100%
+  );
+  --pt-hero-border: light-dark(#d4d6dc, #2a2d35);
+
+  /* The bar above the header: black, white text. */
+  --dy-network-bg: #000000;
+  --dy-network-color: #ffffff;
+  --dy-network-border: 1px solid light-dark(transparent, #26272d);
+  --dy-network-height: 3rem;
+  --dy-network-pad: 0;
+  --dy-network-font: "Montserrat", var(--font-display);
+  --dy-network-name-size: 0.85rem;
+  --dy-network-name-weight: 800;
+  --dy-network-link-size: 0.95rem;
+  --dy-network-link-gap: 1.5rem;
+  --dy-network-mark-color: #ffffff;
+  --dy-network-link-hover: #ffffff;
+
+  /* The site title in the header is a field that opens the site menu. */
+  --dy-switcher-font: var(--font-display);
+  --dy-switcher-size: 0.95rem;
+  --dy-switcher-weight: 700;
+  --dy-switcher-bg: var(--ui-bg);
+  --dy-switcher-border: 1px solid var(--ui-border-accented);
+  --dy-switcher-hover-bg: var(--ui-bg-elevated);
+}
+
+/* ── Headings ───────────────────────────────────────────────────────── */
+/* Pontoon sets its headings in the body face; here they take the display face. */
+:root :is(.dy-page-header .dh-title, .dy-main .dy-hero .dy-hero-title),
+:root .dy-notebook-page .docs-prose > :first-child > h1:first-child,
+:root .docs-prose :where(h1, h2, h3, h4),
+:root .dy-main :is(.blog-card-title, .papers-item-title) {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* ── The bar ────────────────────────────────────────────────────────── */
+/* The name sits left and the links to the sibling sites sit right. */
+:root .dy-network .dy-network-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--dy-edge, 1.5rem);
+}
+:root .dy-network .dy-network-links {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+}
+:root .dy-network .dy-network-name {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+:root .dy-network .dy-network-link {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+  font-weight: 500;
+  opacity: 0.72;
+}
+:root .dy-network .dy-network-link:hover {
+  opacity: 1;
+}
+/* The documentation is the current site on every docs.khws.io site. */
+:root .dy-network .dy-network-link[href="https://docs.khws.io/"] {
+  opacity: 1;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 575.98px) {
+  :root .dy-network {
+    --dy-network-link-gap: 1rem;
+  }
+}

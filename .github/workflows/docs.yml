@@ -1,0 +1,56 @@
+name: Docs site
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bun add --global docyard@1.0.5
+      - name: Build site
+        run: docyard build
+      # The bar and the project list of the design, for the pages without
+      # Docyard that are served under docs.khws.io.
+      - name: Publish the bar and sites.json
+        run: |
+          mkdir -p dist/bar
+          cp brand/bar/khws-bar.css brand/bar/khws-bar.js dist/bar/
+          bun scripts/sites-json.ts dist/sites.json
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  # Only master publishes; pull requests build the site to check it.
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,18 @@
+# The index of the documentation sites at https://docs.khws.io.
+# Build it with `docyard build`, edit it with `docyard dev`.
+# The design lives in brand/ and is shared with the other documentation sites.
+
+[site]
+title = "All projects"
+description = "Documentation of the projects of Kurt Stolle."
+url = "https://docs.khws.io"
+repo = "https://github.com/khwstolle/khwstolle.github.io"
+content = "content"
+assets = "public"
+output = "dist"
+design = "brand/DESIGN.md"
+favicon = "/favicon.svg"
+
+# The page lists links, so the site has no license page to publish.
+[legal.license]
+page = false
