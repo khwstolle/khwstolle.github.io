@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: bun add --global docyard@1.0.5
+      - run: bun add --global docyard@1.0.6
       - name: Build site
         run: docyard build
       # The bar and the project list of the design, for the pages without
