@@ -4,7 +4,6 @@
 
 [site]
 title = "All projects"
-description = "Documentation sites for Laco, Evaluators, Backbones, Expath, Safegraphs, and the Git plugins."
 url = "https://docs.khws.io"
 repo = "https://github.com/khwstolle/khwstolle.github.io"
 content = "content"

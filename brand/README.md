@@ -1,33 +1,33 @@
 # brand
 
-The design of the documentation sites under docs.khws.io, for Docyard.
-It is the Pontoon preset painted in shades of one steel blue,
-with Manrope for headings, Source Sans 3 for running text, Source Code Pro for code,
-and slightly smaller corners.
-Every site that uses it shows the same dark bar above its header,
+The Docyard design of the documentation sites under docs.khws.io.
+It extends the built-in Pontoon preset,
+so the layout comes from the Docyard release a site pins,
+and changes its colors to one steel blue with near-neutral grays,
+its fonts to Manrope for headings, Source Sans 3 for text, and Source Code Pro for code,
+and its corner radius to 0.375rem.
+
+Above the header of every site is a black bar
 with links to the profile, the research pages, and the documentation.
-The title in the header is a menu of the sites, listed in `layout.sites` of `DESIGN.md`.
-That list and the bar's links are the only place the sites are named:
-the build of this repository writes them to `/sites.json` for the pages that do not use Docyard.
-It extends the built-in preset,
-so the layout comes from the Docyard release that a site pins.
+The site title in the header opens a menu of the sites,
+listed in `layout.sites` of `DESIGN.md`.
 
 ## Use
 
 The design needs Docyard 1.0.5 or later.
-It lives in the `brand` directory of this repository, tagged as `design-vX.Y.Z`.
-Check out that directory at a tag inside the site's repository
-and point `docyard.toml` at its `DESIGN.md`:
+Releases are tagged `design-vX.Y.Z`.
+A site checks out this directory at a tag
+and points `docyard.toml` at its `DESIGN.md`:
 
 ```toml
 [site]
 design = ".brand/brand/DESIGN.md"
 ```
 
-In a workflow, add the checkout before the build:
+In the site's docs workflow, before the build:
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
   with:
     repository: khwstolle/khwstolle.github.io
     ref: design-v2.1.0
@@ -36,7 +36,7 @@ In a workflow, add the checkout before the build:
 ```
 
 Add `.brand/` to the site's `.gitignore`.
-To work on a site locally, clone the same tag into `.brand`:
+To build the site locally, clone the same tag into `.brand`:
 
 ```sh
 git clone --branch design-v2.1.0 --depth 1 --filter=blob:none --sparse \
@@ -44,13 +44,15 @@ git clone --branch design-v2.1.0 --depth 1 --filter=blob:none --sparse \
 git -C .brand sparse-checkout set brand
 ```
 
-The Pages workflow of this repository publishes `public` only,
-so this directory is never deployed.
+Laco, Evaluators, Backbones, Expath, and Safegraphs use the design this way.
+A new release means a new tag and a new `ref` in each of their workflows.
+
+`bar/` holds the bar and the menu for pages that are not built with Docyard.
 
 ## Develop
 
-Run the specimen site with Docyard's design preview.
-It restarts when `DESIGN.md` or `extra.css` changes.
+The design preview builds a specimen site
+and restarts when `DESIGN.md` or `extra.css` changes.
 
 ```sh
 docyard design preview brand
