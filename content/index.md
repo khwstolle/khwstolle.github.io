@@ -3,7 +3,6 @@ title: Documentation
 description: Documentation of the projects of Kurt Stolle.
 hero:
   variant: minimal
-  lead: Each project has its own documentation site.
 ---
 
 :::u-page-grid
