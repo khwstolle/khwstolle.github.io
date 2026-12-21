@@ -74,35 +74,6 @@ ui:
     dark: "#8db7ea"
 layout:
   syntax: variables
-  network:
-    mark: "KHWS.IO"
-    url: "https://docs.khws.io/"
-    links:
-      - label: "Profile"
-        to: "https://khws.io/"
-      - label: "Research"
-        to: "https://research.khws.io/"
-      - label: "Docs"
-        to: "https://docs.khws.io/"
-  sites:
-    - label: "All projects"
-      to: "https://docs.khws.io/"
-    - label: "Laco"
-      to: "https://docs.khws.io/laco/"
-    - label: "Evaluators"
-      to: "https://docs.khws.io/evaluators/"
-    - label: "Backbones"
-      to: "https://docs.khws.io/backbones/"
-    - label: "Expath"
-      to: "https://docs.khws.io/expath/"
-    - label: "Safegraphs"
-      to: "https://docs.khws.io/safegraphs/"
-    - label: "Git Third-Party"
-      to: "https://docs.khws.io/git-third-party/"
-    - label: "Git LFServe"
-      to: "https://docs.khws.io/git-lfserve/"
-    - label: "Git LFS3"
-      to: "https://docs.khws.io/git-lfs3/"
 ---
 
 # KHWS

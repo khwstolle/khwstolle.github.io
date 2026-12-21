@@ -9,12 +9,13 @@ and its corner radius to 0.375rem.
 
 Above the header of every site is a black bar
 with links to the profile, the research pages, and the documentation.
-The site title in the header opens a menu of the sites,
-listed in `layout.sites` of `DESIGN.md`.
+The site title in the header opens a menu of the sites.
+Both come from `[family]` in the `docyard.toml` of docs.khws.io,
+not from this design.
 
 ## Use
 
-The design needs Docyard 1.0.5 or later.
+The design needs Docyard 1.1.0 or later.
 Releases are tagged `design-vX.Y.Z`.
 A site checks out this directory at a tag
 and points `docyard.toml` at its `DESIGN.md`:
