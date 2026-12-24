@@ -6,7 +6,7 @@ such as `/laco/`,
 is served from that repository's Pages site.
 
 The page at the root is a Docyard site with one card per project,
-in `content/index.md`.
+listed in `[[family.sites]]` of `docyard.toml`.
 `brand/` holds the design that the documentation sites share.
 
 ## Build
@@ -16,15 +16,13 @@ docyard dev
 docyard build
 ```
 
-The workflow in `.github/workflows/docs.yml` runs `docyard build`
-and adds three files for the pages that are not built with Docyard:
-`/sites.json`, which `scripts/sites-json.ts` writes from `layout` in `brand/DESIGN.md`,
-and `/bar/khws-bar.css` and `/bar/khws-bar.js`, copied from `brand/bar/`.
+The build writes `/sites.json` from `[family]` in `docyard.toml`.
+The workflow in `.github/workflows/docs.yml` adds `/bar/khws-bar.css` and `/bar/khws-bar.js`,
+copied from `brand/bar/`, for the pages that are not built with Docyard.
 
 ## Adding a project
 
-Add it to `layout.sites` in `brand/DESIGN.md`
-and as a card in `content/index.md`,
-and name it in the description at the top of that file.
-The Docyard sites show the new menu entry
-once they pin a design tag that has it.
+Add a `[[family.sites]]` entry to `docyard.toml`,
+with `sitemap = false` and `llms = false` when the project's site is not built with Docyard,
+and name the project in the description at the top of `content/index.md`.
+Every site shows the new menu entry once this site is published.

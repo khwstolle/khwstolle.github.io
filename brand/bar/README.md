@@ -6,7 +6,7 @@ The build of this repository publishes `khws-bar.css` and `khws-bar.js` at `/bar
 so pages under docs.khws.io load them from there.
 
 The script fills the bar and the menu from `/sites.json`,
-which the same build writes from `layout` in `../DESIGN.md`.
+which the same build writes from `[family]` in `../../docyard.toml`.
 It stores the last list in the browser,
 so on later visits the bar appears before the request returns.
 

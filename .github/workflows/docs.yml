@@ -23,16 +23,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: bun add --global docyard@1.0.6
+      - run: bun add --global "docyard@$(jq -r .docyard docyard.lock)"
       - name: Build site
         run: docyard build
-      # The bar and the project list of the design, for the pages without
-      # Docyard that are served under docs.khws.io.
-      - name: Publish the bar and sites.json
+      # The bar for the pages without Docyard that are served under
+      # docs.khws.io. It reads the sites.json that the build writes.
+      - name: Publish the bar
         run: |
           mkdir -p dist/bar
           cp brand/bar/khws-bar.css brand/bar/khws-bar.js dist/bar/
-          bun scripts/sites-json.ts dist/sites.json
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v3

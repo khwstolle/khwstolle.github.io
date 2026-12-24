@@ -1,7 +1,7 @@
 /* The docs.khws.io bar and project switcher for sites that are not built with
  * Docyard. It fills the bar ([data-khws-bar]) and the menu of the switcher
  * ([data-khws-switch]) from /sites.json, which the build of docs.khws.io
- * writes from the `layout` of DESIGN.md, so the sites and the links are listed
+ * writes from `[family]` in docyard.toml, so the sites and the links are listed
  * in one place. The last list is kept in the browser, so a page after the
  * first shows the bar without waiting for the request. */
 (function () {

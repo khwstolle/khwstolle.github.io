@@ -1,6 +1,7 @@
 # The index of the documentation sites at https://docs.khws.io.
 # Build it with `docyard build`, edit it with `docyard dev`.
-# The design lives in brand/ and is shared with the other documentation sites.
+# The design lives in brand/. The other documentation sites take it, the
+# favicon, the bar, and the menu from this file (see [family]).
 
 [site]
 title = "All projects"
@@ -11,6 +12,75 @@ assets = "public"
 output = "dist"
 design = "brand/DESIGN.md"
 favicon = "/favicon.svg"
+
+# The family: the bar above the header and the menu of sites on every site.
+[family]
+switcher = true
+
+[family.bar]
+mark = "KHWS.IO"
+links = [
+  { label = "Profile", to = "https://khws.io/" },
+  { label = "Research", to = "https://research.khws.io/" },
+  { label = "Docs", to = "https://docs.khws.io/" },
+]
+
+[[family.sites]]
+label = "Laco"
+url = "https://docs.khws.io/laco/"
+description = "Flexible configuration system defined in Python files to produce reproducible configurations."
+icon = "i-lucide-braces"
+
+[[family.sites]]
+label = "Evaluators"
+url = "https://docs.khws.io/evaluators/"
+description = "Scene understanding and perception evaluation metrics."
+icon = "i-lucide-ruler"
+
+[[family.sites]]
+label = "Backbones"
+url = "https://docs.khws.io/backbones/"
+description = "Standardized backbones for computer vision research."
+icon = "i-lucide-layers"
+
+[[family.sites]]
+label = "Expath"
+url = "https://docs.khws.io/expath/"
+description = "File IO library."
+icon = "i-lucide-folder-tree"
+
+[[family.sites]]
+label = "Safegraphs"
+url = "https://docs.khws.io/safegraphs/"
+description = "Weightless, pickle-free torch.export graphs, stored as a sidecar file next to the safetensors weights."
+icon = "i-lucide-share-2"
+
+[[family.sites]]
+label = "Git Third-Party"
+url = "https://docs.khws.io/git-third-party/"
+description = "Vendor third-party Git repositories into your own, with path filtering and local patches."
+icon = "i-lucide-git-fork"
+# Not a Docyard site.
+sitemap = false
+llms = false
+
+[[family.sites]]
+label = "Git LFServe"
+url = "https://docs.khws.io/git-lfserve/"
+description = "Serve large files directly from Git LFS using Cloudflare Pages."
+icon = "i-lucide-hard-drive"
+# Not a Docyard site.
+sitemap = false
+llms = false
+
+[[family.sites]]
+label = "Git LFS3"
+url = "https://docs.khws.io/git-lfs3/"
+description = "A Git LFS endpoint backed by S3, implemented as a Cloudflare worker proxy."
+icon = "i-lucide-cloud"
+# Not a Docyard site.
+sitemap = false
+llms = false
 
 # The page lists links, so the site has no license page to publish.
 [legal.license]

@@ -16,37 +16,18 @@ not from this design.
 ## Use
 
 The design needs Docyard 1.1.0 or later.
-Releases are tagged `design-vX.Y.Z`.
-A site checks out this directory at a tag
-and points `docyard.toml` at its `DESIGN.md`:
+A documentation site under docs.khws.io takes it, the favicon, the bar, and the menu from this repository
+with one setting in its `docyard.toml`:
 
 ```toml
-[site]
-design = ".brand/brand/DESIGN.md"
+[family]
+root = "git+https://github.com/khwstolle/khwstolle.github.io"
 ```
 
-In the site's docs workflow, before the build:
-
-```yaml
-- uses: actions/checkout@v7
-  with:
-    repository: khwstolle/khwstolle.github.io
-    ref: design-v2.1.0
-    path: .brand
-    sparse-checkout: brand
-```
-
-Add `.brand/` to the site's `.gitignore`.
-To build the site locally, clone the same tag into `.brand`:
-
-```sh
-git clone --branch design-v2.1.0 --depth 1 --filter=blob:none --sparse \
-  https://github.com/khwstolle/khwstolle.github.io .brand
-git -C .brand sparse-checkout set brand
-```
-
+The site must be listed in `[[family.sites]]` of this repository's `docyard.toml`.
+Its `docyard.lock` pins the commit of this repository that it builds with,
+and `docyard update` moves it to the latest one.
 Laco, Evaluators, Backbones, Expath, and Safegraphs use the design this way.
-A new release means a new tag and a new `ref` in each of their workflows.
 
 `bar/` holds the bar and the menu for pages that are not built with Docyard.
 
