@@ -56,6 +56,12 @@ description = "Weightless, pickle-free torch.export graphs, stored as a sidecar 
 icon = "i-lucide-share-2"
 
 [[family.sites]]
+label = "Prose Tools"
+url = "https://docs.khws.io/prose-tools/"
+description = "Formatter for plain text, LaTeX, and Markdown that breaks lines between chunks of information."
+icon = "i-lucide-wrap-text"
+
+[[family.sites]]
 label = "Git Third-Party"
 url = "https://docs.khws.io/git-third-party/"
 description = "Vendor third-party Git repositories into your own, with path filtering and local patches."
